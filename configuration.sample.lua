@@ -134,8 +134,8 @@ local CONFIGURATION = {
 
     -- Optional features 
     features = {
-        dictionary_translate_to = "Turkish", -- Set language for the dictionary response, nil to disable dictionary.
-        response_language = "Turkish", --  Set language for the other responses, nil to English response. 
+        dictionary_translate_to = "English", -- Default translation target; change if desired.
+        response_language = nil, --  Nil means default to English; change to another language to localize all answers.
         hide_highlighted_text = false,  -- Set to true to hide the highlighted text at the top
         hide_long_highlights = true,    -- Hide highlighted text if longer than threshold
         long_highlight_threshold = 500,  -- Number of characters considered "long"
@@ -178,12 +178,105 @@ local CONFIGURATION = {
 
         },
 
+<<<<<<< HEAD
         -- AI Recap configuration
         -- If you want to override the default prompts, you can uncomment and modify the following lines:
         -- recap_config = {
         --   system_prompt = "",
         --   user_prompt = ""
         -- },
+=======
+        -- Custom prompts for the AI (text = button text in the UI). system-prompt defaults to "You are a helpful assistant." if not set.
+        -- Available placeholder for user prompts:
+        -- {title}  : book title from metadata
+        -- {author} : book author from metadata
+        -- {highlight}  : selected texts
+        -- {language}   : the `response_language` variable defined above
+        prompts = {
+            translate = {
+                text = "Translate",
+                order = 1,
+                system_prompt = "You are a helpful translation assistant. Provide direct translations without additional commentary.",
+                user_prompt = "Please translate the following text to {language}: {highlight}",
+                show_on_main_popup = true -- Show the button in main popup
+            },
+            simplify = {
+                text = "Simplify",
+                order = 2,
+                system_prompt = "You are a helpful assistant that provides clear explanations.",
+                user_prompt = "Please simplify the following text in its own language: {highlight}",
+                show_on_main_popup = false -- Show the button in main popup
+            },
+            explain = {
+                text = "Explain",
+                order = 3,
+                system_prompt = "You are a helpful assistant that explains complex topics clearly and concisely. Break down concepts into simple terms.",
+                user_prompt = "Please explain the following text: {highlight}",
+                show_on_main_popup = false -- Show the button in main popup
+            },
+            summarize = {
+                text = "Summarize",
+                order = 4,
+                system_prompt = "You are a summarization expert. Provide clear, concise summaries that capture the main points.",
+                user_prompt = "Please provide a concise summary of the following text in its own language: {highlight}",
+                show_on_main_popup = false -- Show the button in main popup
+            },
+            historical_context = {
+                text = "Historical Context",
+                order = 5,
+                system_prompt = "You are a historical context expert. Provide relevant historical background and connections.",
+                user_prompt = "Explain the historical context of this text: {highlight}",
+                show_on_main_popup = false -- Show the button in main popup
+            },
+            key_points = {
+                text = "Key Points",
+                order = 6,
+                system_prompt = "You are a key points expert. Provide a concise list of key points from the text.",
+                user_prompt = "Please provide a concise list in markdown format of key points from the following text: {highlight}",
+                show_on_main_popup = false -- Show the button in main popup
+            },
+            ELI5 = {
+                text = "ELI5",
+                order = 7,
+                system_prompt = "You are an ELI5 expert. Provide simple, concise explanations for complex terms.",
+                user_prompt = "Please provide an ELI5 explanation: {highlight}",
+                show_on_main_popup = false -- Show the button in main popup
+            },
+            grammar = {
+                text = "Grammar",
+                order = 8,
+                system_prompt = "You are a grammar expert.",
+                user_prompt = "Explain the grammar of the following text: {highlight}",
+                show_on_main_popup = true -- Show the button in main popup
+            },
+            vocabulary = {
+                text = "Vocabulary",
+                order = 9,
+                system_prompt = "You are a vocabulary expert.",
+                user_prompt = [[**Your Task:** Analyze the Input Text below. Find words/phrases that are B2 level or higher. Ignore common words (B1 level) and proper nouns.
+
+                                **Output Requirements:**
+                                1.  For each difficult word/phrase found:
+                                    *   Correct any typos.
+                                    *   Convert it to its base form (e.g., "go", "dog", "good", "kick the bucket").
+                                    *   List up to 3 simple synonyms (suitable for B1+ learners). Do not reuse the original word.
+                                    *   Explain its meaning simply **in English**, considering its context in the text. Do not reuse the original word in the explanation.
+                                2.  **Format:** Create a numbered list using this exact structure for each item:
+                                    `index. base_form : synonym1, synonym2, synonym3 : English_explanation`
+                                3.  **Output Content:** **ONLY** provide the numbered list. Do not include the original text, titles, or any extra sentences.
+
+                                **Input Text:** {highlight} ]], 
+                show_on_main_popup = false -- Show the button in main popup
+            },
+            wikipedia = {
+                text = "Wikipedia",
+                order = 10,
+                system_prompt = "You are an informative assistant that provides wikipedia articles.",
+                user_prompt = "I want you to act as a Wikipedia page. I will give you the name of a topic, and you will provide a summary of that topic in the format of a Wikipedia page. Your summary should be informative and factual, covering the most important aspects of the topic. Start your summary with an introductory paragraph that gives an overview of the topic. I prefer the answer in {language}. My first topic is {highlight}",
+                show_on_main_popup = false -- Show the button in main popup
+            }
+        }
+>>>>>>> b7dabd0642c1546be2698462763028e7bcb39d71
     }
 }
 

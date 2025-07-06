@@ -322,9 +322,41 @@ function AssitantDialog:show(highlightedText)
       })  
     end
 
+<<<<<<< HEAD
     local sorted_prompts = Prompts.getSortedCustomPrompts(function (prompt)
       if prompt.visible == false then
         return false
+=======
+    -- Add custom prompt buttons
+    if CONFIGURATION and CONFIGURATION.features and CONFIGURATION.features.prompts then
+      -- Create a sorted list of prompts
+      local sorted_prompts = {}
+      for prompt_index, prompt in pairs(CONFIGURATION.features.prompts) do
+        table.insert(sorted_prompts, {idx = prompt_index, config = prompt})
+      end
+      -- Sort by order value, default to 1000 if not specified
+      table.sort(sorted_prompts, function(a, b)
+        local order_a = a.config.order or 1000
+        local order_b = b.config.order or 1000
+        return order_a < order_b
+      end)
+      
+      -- Add buttons in sorted order
+      for _, tab in ipairs(sorted_prompts) do
+        table.insert(all_buttons, {
+          text = tab.config.text,
+          callback = function()
+            if input_dialog then
+              UIManager:close(input_dialog)
+              input_dialog = nil
+            end
+            Trapper:wrap(function()
+              -- Pass the assistant instance so showProcCustomPrompt can access querier and ui
+              showProcCustomPrompt(assitant, highlightedText, tab.idx)
+            end)
+          end
+        })
+>>>>>>> b7dabd0642c1546be2698462763028e7bcb39d71
       end
       return true
     end) or {}
